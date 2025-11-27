@@ -3,7 +3,7 @@
 /* 
   AUTHENTIC GLASS SYSTEM
   ---------------------------
-  Organic, textured, and layered glassmorphism.
+  Organic, textured, and layered glassmorphism with Monochrome contrast.
 */
 
 :root {
@@ -154,25 +154,32 @@ body::after {
     border-color: var(--text-primary);
   }
 
-  /* Primary Button - Monochrome */
+  /* Primary Button - STRONG GLASS STYLE (Not solid) */
   .glass-button-primary {
-    background: var(--text-primary); /* Solid contrasting background */
-    color: var(--bg-primary); /* Contrasting text */
-    backdrop-filter: blur(10px);
-    border: 1px solid transparent;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 20px var(--accent-glow);
+    background: rgba(255, 255, 255, 0.1); /* More translucent than solid */
+    color: var(--text-primary);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--text-primary); /* Strong border to stand out */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 0 15px var(--accent-glow), inset 0 0 20px rgba(255,255,255,0.05);
+    text-shadow: 0 0 10px rgba(0,0,0,0.5);
   }
   
   .glass-button-primary:hover:not(:disabled) {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 30px var(--accent-glow);
-    opacity: 0.9;
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 10px 30px var(--accent-glow), inset 0 0 30px rgba(255,255,255,0.1);
+    border-color: var(--text-primary);
+  }
+  
+  .glass-button-primary:active:not(:disabled) {
+    transform: translateY(-1px);
   }
   
   .glass-button-primary:disabled {
     opacity: 0.5;
     cursor: not-allowed;
+    box-shadow: none;
   }
 
   /* Text Utilities */
