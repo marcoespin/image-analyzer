@@ -2,15 +2,20 @@
   "name": "image-analyzer-backend",
   "version": "1.0.0",
   "description": "Backend API for Image Content Analyzer",
-  "main": "dist/server.js",
+  "main": "dist/src/server.js",
   "scripts": {
     "dev": "nodemon --exec ts-node src/server.ts",
     "build": "tsc",
-    "start": "node dist/server.js",
+    "start": "node dist/src/server.js",
     "test": "jest --coverage",
     "test:watch": "jest --watch"
   },
-  "keywords": ["image", "analyzer", "openai", "api"],
+  "keywords": [
+    "image",
+    "analyzer",
+    "openai",
+    "api"
+  ],
   "author": "",
   "license": "MIT",
   "dependencies": {

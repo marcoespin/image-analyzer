@@ -19,7 +19,7 @@ const translations = {
     uploadTitle: 'Drag &',
     uploadSubtitle: 'Drop',
     uploadDesc: 'Upload an image to detect objects, scenes, and details with high precision.',
-    footer: 'Authentic Monochrome System • 2025',
+    footer: 'Kushki Image Analyzer System • 2025',
     analyzeButton: 'Analyze New Image',
     rawInput: 'RAW INPUT',
     dragTitle: 'Drag &',
