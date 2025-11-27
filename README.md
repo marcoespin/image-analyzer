@@ -113,6 +113,9 @@ The frontend will be available at `http://localhost:3000`
 ### Option 2: Docker Deployment
 
 ```bash
+# Navigate to the project directory (if not already there)
+cd image-analyzer
+
 # Set your OpenAI API key
 export OPENAI_API_KEY=your_openai_api_key_here
 
