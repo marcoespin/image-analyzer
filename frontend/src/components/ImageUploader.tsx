@@ -88,43 +88,44 @@ export const ImageUploader = ({
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
         className={`
-          relative min-h-[280px] rounded-2xl border-2 border-dashed transition-all duration-300 cursor-pointer
+          relative min-h-[320px] w-full rounded-2xl transition-all duration-500 cursor-pointer overflow-hidden
+          flex flex-col items-center justify-center border-2 border-dashed
           ${isDragOver
-            ? 'border-violet-500 bg-violet-500/10 scale-[1.02]'
-            : 'border-slate-600 hover:border-violet-400 hover:bg-slate-800/50'
+            ? 'border-white/40 bg-white/5 scale-[1.01]'
+            : 'border-white/10 hover:border-white/20 hover:bg-white/5'
           }
           ${disabled ? 'opacity-50 cursor-not-allowed' : ''}
-          ${previewUrl ? 'p-4' : 'p-8'}
         `}
       >
         {previewUrl ? (
-          <div className="flex flex-col items-center gap-4">
-            <div className="relative w-full max-w-md mx-auto overflow-hidden rounded-xl shadow-2xl">
-              <img
-                src={previewUrl}
-                alt="Preview"
-                className="w-full h-auto max-h-[300px] object-contain bg-slate-900"
-              />
+          <div className="relative w-full h-full p-6 flex flex-col items-center gap-4">
+            <div className="relative w-full max-w-md aspect-video rounded-xl overflow-hidden border border-white/10 shadow-2xl bg-black/40">
+               <img
+                  src={previewUrl}
+                  alt="Preview"
+                  className="w-full h-full object-contain"
+                />
             </div>
-            {fileName && (
-              <div className="text-center">
-                <p className="text-slate-300 font-medium truncate max-w-xs">
-                  {fileName}
-                </p>
-                {fileSize && (
-                  <p className="text-slate-500 text-sm">{fileSize}</p>
-                )}
-              </div>
-            )}
-            <p className="text-slate-500 text-sm">
-              Click or drag to change image
-            </p>
+            
+            <div className="text-center space-y-1">
+               <p className="text-white font-medium truncate max-w-xs text-sm">
+                 {fileName}
+               </p>
+               {fileSize && (
+                 <p className="text-white/40 text-xs">{fileSize}</p>
+               )}
+            </div>
+            <p className="text-white/20 text-xs uppercase tracking-widest mt-2">Click to replace</p>
           </div>
         ) : (
-          <div className="flex flex-col items-center justify-center h-full min-h-[200px] gap-4">
-            <div className="w-20 h-20 rounded-full bg-gradient-to-br from-violet-500/20 to-fuchsia-500/20 flex items-center justify-center">
+          <div className="flex flex-col items-center justify-center gap-6 p-6 text-center">
+            <div className={`
+              w-20 h-20 rounded-full flex items-center justify-center transition-all duration-500
+              bg-gradient-to-tr from-white/5 to-white/0 border border-white/10
+              ${isDragOver ? 'scale-110 shadow-[0_0_30px_rgba(255,255,255,0.1)]' : ''}
+            `}>
               <svg
-                className="w-10 h-10 text-violet-400"
+                className="w-8 h-8 text-white/70"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -137,29 +138,26 @@ export const ImageUploader = ({
                 />
               </svg>
             </div>
-            <div className="text-center">
-              <p className="text-slate-200 font-semibold text-lg mb-1">
+            
+            <div className="space-y-2">
+              <p className="text-lg font-light text-white/90">
                 Drop your image here
               </p>
-              <p className="text-slate-500 text-sm">
-                or click to browse from your computer
+              <p className="text-white/40 text-sm">
+                or click to browse
               </p>
             </div>
-            <div className="flex flex-wrap justify-center gap-2 mt-2">
-              {['JPG', 'PNG', 'GIF', 'WebP'].map((format) => (
-                <span
-                  key={format}
-                  className="px-3 py-1 text-xs font-medium text-slate-400 bg-slate-800 rounded-full"
-                >
-                  {format}
+
+            <div className="flex gap-2">
+              {['JPG', 'PNG', 'GIF', 'WEBP'].map((ext) => (
+                <span key={ext} className="px-2 py-1 text-[10px] font-bold text-white/20 border border-white/5 rounded bg-white/5">
+                  {ext}
                 </span>
               ))}
             </div>
-            <p className="text-slate-600 text-xs mt-2">Max file size: 5MB</p>
           </div>
         )}
       </div>
     </div>
   );
 };
-

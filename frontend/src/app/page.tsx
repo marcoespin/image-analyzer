@@ -22,87 +22,84 @@ export default function Home() {
   } = useAnalyzeImage();
 
   return (
-    <main className="min-h-screen bg-slate-900 bg-grid-pattern">
-      {/* Background decorations */}
-      <div className="fixed inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-violet-500/10 rounded-full blur-3xl animate-float" />
-        <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-fuchsia-500/10 rounded-full blur-3xl animate-float" style={{ animationDelay: '2s' }} />
+    <main className="min-h-screen relative flex flex-col items-center justify-center p-4 sm:p-8">
+      {/* Background Ambience */}
+      <div className="fixed inset-0 pointer-events-none z-0">
+        <div className="absolute top-[-20%] left-[-10%] w-[600px] h-[600px] bg-purple-900/20 rounded-full blur-[120px] animate-float" />
+        <div className="absolute bottom-[-20%] right-[-10%] w-[600px] h-[600px] bg-blue-900/10 rounded-full blur-[120px] animate-float" style={{ animationDelay: '4s' }} />
+        <div className="absolute inset-0 bg-grid-pattern opacity-40" />
       </div>
 
-      {/* Loading overlay */}
+      {/* Loading Overlay */}
       {loading && <LoadingSpinner />}
 
-      <div className="relative z-10 container mx-auto px-4 py-12 max-w-4xl">
+      <div className="relative z-10 w-full max-w-4xl mx-auto space-y-8">
         {/* Header */}
-        <header className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-violet-500/10 border border-violet-500/20 rounded-full text-violet-300 text-sm mb-6">
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-            </svg>
-            Powered by OpenAI GPT-4o Vision
+        <header className="text-center space-y-4 mb-12">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_10px_rgba(16,185,129,0.5)]" />
+            <span className="text-xs font-medium text-white/60 tracking-wider uppercase">Powered by OpenAI GPT-4o</span>
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            <span className="bg-gradient-to-r from-violet-400 via-fuchsia-400 to-violet-400 bg-clip-text text-transparent animate-gradient">
-              Image Analyzer
-            </span>
+          
+          <h1 className="text-5xl md:text-7xl font-bold tracking-tight text-white drop-shadow-lg">
+            Image <span className="text-transparent bg-clip-text bg-gradient-to-br from-white via-white/80 to-white/20">Analyzer</span>
           </h1>
-          <p className="text-slate-400 text-lg max-w-2xl mx-auto">
-            Upload an image and let our AI analyze its content. Get detailed tags with confidence scores in seconds.
+          
+          <p className="text-lg text-white/40 max-w-xl mx-auto font-light leading-relaxed">
+            Upload an image to extract detailed insights, tags, and confidence scores using advanced AI vision.
           </p>
         </header>
 
-        {/* Main content */}
-        <div className="space-y-6">
-          {/* Error message */}
+        {/* Main Content Area */}
+        <div className="w-full">
           {error && (
-            <ErrorMessage
-              message={error}
-              onDismiss={reset}
-            />
-          )}
-
-          {/* Results */}
-          {result && previewUrl && (
-            <ResultsDisplay result={result} imageUrl={previewUrl} />
-          )}
-
-          {/* Upload section */}
-          {!result && (
-            <div className="bg-slate-800/30 backdrop-blur-sm rounded-2xl p-6 border border-slate-700/50">
-              <ImageUploader
-                onFileSelect={selectFile}
-                previewUrl={previewUrl}
-                disabled={loading}
-              />
-
-              <div className="mt-6">
-                <AnalyzeButton
-                  onClick={analyze}
-                  disabled={!selectedFile}
-                  loading={loading}
-                />
-              </div>
+            <div className="mb-6 animate-fade-in-down">
+              <ErrorMessage message={error} onDismiss={reset} />
             </div>
           )}
 
-          {/* Reset button when showing results */}
-          {result && (
-            <button
-              onClick={reset}
-              className="w-full py-3 px-6 rounded-xl border border-slate-600 text-slate-300 font-medium hover:bg-slate-800 hover:border-slate-500 transition-all duration-300 flex items-center justify-center gap-2"
-            >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-              </svg>
-              Analyze Another Image
-            </button>
+          {result && previewUrl ? (
+            <div className="space-y-8 animate-fade-in-up">
+              <ResultsDisplay result={result} imageUrl={previewUrl} />
+              
+              <div className="flex justify-center">
+                <button
+                  onClick={reset}
+                  className="glass-button px-8 py-3 rounded-full flex items-center gap-2 group hover:border-white/30"
+                >
+                  <svg className="w-4 h-4 text-white/60 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                  </svg>
+                  <span className="text-sm font-medium">Analyze Another Image</span>
+                </button>
+              </div>
+            </div>
+          ) : (
+            /* Upload Card */
+            <div className="glass-panel rounded-3xl p-1.5">
+              <div className="bg-black/40 rounded-[22px] p-6 md:p-10 border border-white/5 backdrop-blur-sm">
+                <ImageUploader
+                  onFileSelect={selectFile}
+                  previewUrl={previewUrl}
+                  disabled={loading}
+                />
+
+                <div className="mt-8 flex justify-center w-full max-w-xs mx-auto">
+                  <AnalyzeButton
+                    onClick={analyze}
+                    disabled={!selectedFile}
+                    loading={loading}
+                  />
+                </div>
+              </div>
+            </div>
           )}
         </div>
 
         {/* Footer */}
-        <footer className="mt-16 text-center text-slate-500 text-sm">
-          <p>
-            Built with Next.js, Tailwind CSS, and OpenAI API
+        <footer className="pt-12 text-center">
+          <p className="text-xs text-white/20 uppercase tracking-widest font-light">
+            Dark Glassmorphism UI Concept
           </p>
         </footer>
       </div>

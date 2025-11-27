@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0f172a;
-  --foreground: #f8fafc;
+  --background: #000000;
+  --foreground: #ffffff;
 }
 
 @theme inline {
@@ -17,6 +17,10 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans), system-ui, sans-serif;
   min-height: 100vh;
+  overflow-x: hidden;
+  background-image: 
+    radial-gradient(circle at 15% 50%, rgba(76, 29, 149, 0.08), transparent 25%),
+    radial-gradient(circle at 85% 30%, rgba(56, 189, 248, 0.05), transparent 25%);
 }
 
 /* Custom scrollbar */
@@ -25,27 +29,23 @@ body {
 }
 
 .custom-scrollbar::-webkit-scrollbar-track {
-  background: rgba(30, 41, 59, 0.5);
+  background: rgba(255, 255, 255, 0.02);
   border-radius: 3px;
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(100, 116, 139, 0.5);
+  background: rgba(255, 255, 255, 0.1);
   border-radius: 3px;
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(100, 116, 139, 0.7);
+  background: rgba(255, 255, 255, 0.2);
 }
 
 /* Animations */
 @keyframes gradient-shift {
-  0%, 100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
 }
 
 .animate-gradient {
@@ -54,22 +54,77 @@ body {
 }
 
 @keyframes float {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
 }
 
 .animate-float {
-  animation: float 6s ease-in-out infinite;
+  animation: float 8s ease-in-out infinite;
 }
 
-/* Background pattern */
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.1); }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 5s ease-in-out infinite;
+}
+
+/* Glassmorphism System Layer */
+@layer components {
+  /* Main Panel: Dark glass with strong blur */
+  .glass-panel {
+    @apply bg-[#0a0a0a]/60 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.5)];
+  }
+
+  /* Secondary Card: Slightly lighter/different opacity for hierarchy */
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-md border border-white/5 transition-all duration-300;
+  }
+  
+  .glass-card-hover {
+    @apply hover:bg-white/10 hover:border-white/20 hover:shadow-lg hover:shadow-white/5;
+  }
+
+  /* Glass Button: Interactive glass element */
+  .glass-button {
+    @apply bg-white/5 hover:bg-white/10 border border-white/10 text-white backdrop-blur-sm transition-all duration-300 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  /* Primary Action Button: Glowing glass */
+  .glass-button-primary {
+    @apply relative bg-white/5 border border-white/20 text-white font-medium
+    overflow-hidden transition-all duration-300
+    hover:border-white/40 hover:shadow-[0_0_20px_rgba(255,255,255,0.1)]
+    active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none;
+  }
+
+  /* Input fields */
+  .glass-input {
+    @apply bg-black/20 border border-white/10 text-white placeholder-white/20 
+    focus:outline-none focus:border-white/30 focus:bg-white/5 transition-all duration-300;
+  }
+
+  /* Text Styles */
+  .text-glass-primary {
+    @apply text-white/90;
+  }
+  
+  .text-glass-secondary {
+    @apply text-white/50;
+  }
+  
+  /* Borders & Separators */
+  .border-glass {
+    @apply border-white/10;
+  }
+}
+
+/* Background Grid Pattern */
 .bg-grid-pattern {
   background-image: 
-    linear-gradient(rgba(139, 92, 246, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(139, 92, 246, 0.03) 1px, transparent 1px);
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
   background-size: 50px 50px;
 }
