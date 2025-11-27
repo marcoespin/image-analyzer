@@ -17,10 +17,17 @@ export class AnalysisController {
         throw new ApiError('No image file uploaded. Please upload an image.', 400);
       }
 
+      // Log incoming request details
+      console.log(`[Analysis] Processing image: ${file.originalname} (${file.size} bytes)`);
+
       const result = await this.analysisService.processImage(file);
+
+      // Log the successful response JSON
+      console.log('[Analysis] Success! Result:', JSON.stringify(result, null, 2));
 
       res.status(200).json(result);
     } catch (error) {
+      console.error('[Analysis] Error processing image:', error);
       next(error);
     }
   };
