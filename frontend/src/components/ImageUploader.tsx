@@ -88,7 +88,7 @@ export const ImageUploader = ({
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
         className={`
-          relative w-full aspect-[4/3] lg:aspect-square rounded-[2rem] overflow-hidden cursor-pointer
+          relative w-full h-full rounded-[2rem] overflow-hidden cursor-pointer
           transition-all duration-500 ease-out
           border-2 border-dashed
           flex flex-col items-center justify-center

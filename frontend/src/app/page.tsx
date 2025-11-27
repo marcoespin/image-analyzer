@@ -176,11 +176,11 @@ export default function Home() {
             </div>
           ) : (
             /* Upload Area - Compact Stack Layout */
-            <div className="relative w-full max-w-5xl mx-auto perspective-1000 px-4">
+            <div className="relative w-full max-w-5xl mx-auto perspective-1000 px-4 h-full flex items-center">
               
               {/* Main Container */}
-              <div className="glass-panel rounded-[2rem] p-6 md:p-10 shadow-2xl border border-[var(--glass-border)] relative z-10 transform transition-transform hover:scale-[1.005] duration-500">
-                <div className="grid lg:grid-cols-12 gap-8 items-center">
+              <div className="glass-panel w-full rounded-[2rem] p-6 md:p-10 shadow-2xl border border-[var(--glass-border)] relative z-10 transform transition-transform hover:scale-[1.005] duration-500">
+                <div className="grid lg:grid-cols-12 gap-8 items-center h-full">
                   
                   {/* Text Side (Col 5) */}
                   <div className="lg:col-span-5 space-y-6 text-center lg:text-left">
@@ -204,8 +204,8 @@ export default function Home() {
                   </div>
 
                   {/* Uploader Side (Col 7) */}
-                  <div className="lg:col-span-7 relative group perspective-1000">
-                    <div className="relative transform rotate-1 group-hover:rotate-0 transition-all duration-500 ease-out shadow-2xl rounded-[1.5rem] bg-[var(--glass-card)] h-[300px] lg:h-[350px]">
+                  <div className="lg:col-span-7 relative group perspective-1000 flex justify-center h-full min-h-[300px]">
+                    <div className="relative w-full h-full transform rotate-1 group-hover:rotate-0 transition-all duration-500 ease-out shadow-2xl rounded-[1.5rem] bg-[var(--glass-card)] overflow-visible">
                       <ImageUploader
                         onFileSelect={selectFile}
                         previewUrl={previewUrl}
@@ -223,7 +223,7 @@ export default function Home() {
               </div>
               
               {/* Compact Background Layers */}
-              <div className="absolute top-2 left-2 w-full h-full bg-[var(--glass-card)] rounded-[2rem] -rotate-1 scale-[0.99] opacity-30 border border-[var(--glass-border)] -z-10" />
+              <div className="absolute top-2 left-6 w-[calc(100%-3rem)] h-full bg-[var(--glass-card)] rounded-[2rem] -rotate-1 scale-[0.98] opacity-30 border border-[var(--glass-border)] -z-10" />
             </div>
           )}
         </div>
