@@ -93,8 +93,8 @@ export const ImageUploader = ({
           border-2 border-dashed
           flex flex-col items-center justify-center
           ${isDragOver
-            ? 'border-violet-500 bg-violet-500/10 scale-[1.02] shadow-2xl'
-            : 'border-[var(--glass-border)] bg-[var(--glass-card)] hover:border-white/30 hover:bg-[var(--glass-highlight)]'
+            ? 'border-[var(--text-primary)] bg-[var(--glass-highlight)] scale-[1.02] shadow-2xl'
+            : 'border-[var(--glass-border)] bg-[var(--glass-card)] hover:border-[var(--text-secondary)] hover:bg-[var(--glass-highlight)]'
           }
           ${disabled ? 'opacity-50 cursor-not-allowed' : ''}
         `}
@@ -102,18 +102,17 @@ export const ImageUploader = ({
         {previewUrl ? (
           <div className="relative w-full h-full p-4 group">
             {/* Image Container */}
-            <div className="w-full h-full rounded-2xl overflow-hidden relative shadow-lg">
-               <div className="absolute inset-0 bg-grid-pattern opacity-30 z-0 mix-blend-overlay"></div>
+            <div className="w-full h-full rounded-2xl overflow-hidden relative shadow-lg border border-[var(--glass-border)]">
                <img
                   src={previewUrl}
                   alt="Preview"
-                  className="w-full h-full object-contain relative z-10 transition-transform duration-700 group-hover:scale-105"
+                  className="w-full h-full object-contain relative z-10"
                 />
             </div>
             
             {/* Overlay Info */}
             <div className="absolute bottom-6 left-1/2 -translate-x-1/2 glass-panel px-6 py-2 rounded-full flex items-center gap-3 backdrop-blur-xl opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-4 group-hover:translate-y-0 shadow-lg">
-               <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+               <span className="w-2 h-2 rounded-full bg-[var(--text-primary)] animate-pulse"></span>
                <div className="text-center">
                  <p className="text-glass-primary font-bold truncate max-w-[150px] text-xs">
                    {fileName}
@@ -127,10 +126,10 @@ export const ImageUploader = ({
             <div className={`
               w-24 h-24 rounded-full flex items-center justify-center transition-all duration-500
               glass-panel shadow-lg
-              ${isDragOver ? 'scale-110 shadow-violet-500/30' : 'group-hover:scale-105'}
+              ${isDragOver ? 'scale-110 border-[var(--text-primary)]' : 'group-hover:scale-105'}
             `}>
               <svg
-                className={`w-10 h-10 transition-colors duration-300 ${isDragOver ? 'text-violet-400' : 'text-glass-secondary'}`}
+                className={`w-10 h-10 transition-colors duration-300 ${isDragOver ? 'text-[var(--text-primary)]' : 'text-glass-secondary'}`}
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -154,9 +153,9 @@ export const ImageUploader = ({
             </div>
             
             <div className="flex gap-2 opacity-60">
-               <span className="text-[10px] font-mono border border-glass rounded px-1.5 py-0.5 text-glass-secondary">JPG</span>
-               <span className="text-[10px] font-mono border border-glass rounded px-1.5 py-0.5 text-glass-secondary">PNG</span>
-               <span className="text-[10px] font-mono border border-glass rounded px-1.5 py-0.5 text-glass-secondary">WEBP</span>
+               <span className="text-[10px] font-mono border border-[var(--glass-border)] rounded px-1.5 py-0.5 text-glass-secondary">JPG</span>
+               <span className="text-[10px] font-mono border border-[var(--glass-border)] rounded px-1.5 py-0.5 text-glass-secondary">PNG</span>
+               <span className="text-[10px] font-mono border border-[var(--glass-border)] rounded px-1.5 py-0.5 text-glass-secondary">WEBP</span>
             </div>
           </div>
         )}
